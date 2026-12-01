@@ -226,8 +226,10 @@ export class ListingsService {
     }
 
     if (q?.trim()) {
+      // unaccent hace que "sofa" encuentre "Sofá" (y viceversa).
+      // Se aplica al patrón también para aceptar búsquedas escritas con tilde.
       clauses.push(
-        `(l.title ILIKE $${i} OR l.description ILIKE $${i} OR l.location ILIKE $${i})`,
+        `(unaccent(l.title) ILIKE unaccent($${i}) OR unaccent(l.description) ILIKE unaccent($${i}) OR unaccent(l.location) ILIKE unaccent($${i}))`,
       );
       params.push(`%${q.trim()}%`);
       i += 1;

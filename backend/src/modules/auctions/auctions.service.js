@@ -668,7 +668,7 @@ export class AuctionService {
     }
     if (q && q.trim()) {
       params.push(`%${q.trim()}%`);
-      conditions.push(`p.title ILIKE $${params.length}`);
+      conditions.push(`unaccent(p.title) ILIKE unaccent($${params.length})`);
     }
 
     params.push(Math.min(Math.max(Number(limit) || 40, 1), 100));
