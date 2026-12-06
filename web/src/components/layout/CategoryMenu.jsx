@@ -2,16 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PRODUCT_CATEGORIES } from '../../data/taxonomy.js';
 
-function activeCategoryFromLocation(location) {
-  if (location.pathname !== '/buscar') return null;
-  return new URLSearchParams(location.search).get('cat');
+function productSectionFromLocation(location) {
+  if (location.pathname !== '/buscar') {
+    return { activeCat: null, isProduct: false };
+  }
+  const params = new URLSearchParams(location.search);
+  return {
+    activeCat: params.get('cat'),
+    isProduct: params.get('tipo') === 'producto',
+  };
 }
 
 export function CategoryMenu() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef(null);
   const location = useLocation();
-  const activeCat = activeCategoryFromLocation(location);
+  const { activeCat, isProduct } = productSectionFromLocation(location);
+  const isActive = Boolean(activeCat) || isProduct;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -38,12 +45,12 @@ export function CategoryMenu() {
         aria-haspopup="true"
         onClick={() => setOpen((value) => !value)}
         className={`flex items-center gap-1 text-sm font-medium transition ${
-          activeCat
+          isActive
             ? 'text-[var(--brand)]'
             : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
         }`}
       >
-        Categorías
+        Productos
         <span aria-hidden="true" className="text-[10px] opacity-70">
           ▾
         </span>
@@ -75,18 +82,12 @@ export function CategoryMenu() {
               </div>
             ))}
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] pt-3">
+          <div className="mt-4 border-t border-[var(--line)] pt-3">
             <Link
               to="/buscar?tipo=producto"
               className="text-sm font-semibold text-[var(--brand)] hover:underline"
             >
               Ver todos los productos →
-            </Link>
-            <Link
-              to="/buscar?tipo=servicio"
-              className="text-sm font-semibold text-[var(--ink-muted)] hover:text-[var(--brand)]"
-            >
-              Ver servicios
             </Link>
           </div>
         </div>

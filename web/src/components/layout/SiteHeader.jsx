@@ -89,9 +89,6 @@ export default function SiteHeader({ searchValue = '', onSearchSubmit }) {
         </form>
 
         <nav className="ml-auto hidden items-center gap-4 lg:flex">
-          <Link to="/buscar?tipo=producto" className={browseLinkClass('producto')}>
-            Productos
-          </Link>
           <CategoryMenu />
           <Link to="/buscar?tipo=servicio" className={browseLinkClass('servicio')}>
             Servicios
@@ -177,13 +174,21 @@ export default function SiteHeader({ searchValue = '', onSearchSubmit }) {
             />
           </form>
           <div className="flex flex-col gap-2">
-            <Link
-              to="/buscar?tipo=producto"
-              className={browseLinkClass('producto')}
-              onClick={() => setMenuOpen(false)}
-            >
-              Productos
-            </Link>
+            <div>
+              <div className="mb-2 flex items-center justify-between gap-2 px-1">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
+                  Productos
+                </p>
+                <Link
+                  to="/buscar?tipo=producto"
+                  onClick={() => setMenuOpen(false)}
+                  className="text-xs font-semibold text-[var(--brand)]"
+                >
+                  Ver todos
+                </Link>
+              </div>
+              <MobileCategoryList onNavigate={() => setMenuOpen(false)} />
+            </div>
             <Link
               to="/buscar?tipo=servicio"
               className={browseLinkClass('servicio')}
@@ -191,12 +196,6 @@ export default function SiteHeader({ searchValue = '', onSearchSubmit }) {
             >
               Servicios
             </Link>
-            <div>
-              <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
-                Categorías
-              </p>
-              <MobileCategoryList onNavigate={() => setMenuOpen(false)} />
-            </div>
             <NavLink
               to="/publicar"
               className="rounded-xl bg-[var(--cta-orange)] px-3.5 py-2.5 text-center text-sm font-semibold text-white"
